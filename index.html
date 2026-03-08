@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>的士佬 - 香港的士司機必備神器</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#005DA6', // RGB 0, 93, 166
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 引入圖標庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", "Heiti TC", sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- 導航欄 -->
+    <nav class="bg-white shadow-sm fixed w-full z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <!-- 臨時 Logo SVG -->
+                    <div class="w-10 h-10 bg-brand rounded-lg flex items-center justify-center text-white">
+                        <img src="https://www.uncletaxihk.com/logo.png" alt="的士佬 Logo" class="h-10 w-auto object-contain">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-wide text-brand">的士佬 - 必備神器</span>
+                </div>
+                <!-- 點擊跳轉到頁尾下載區 -->
+                <a href="#download-section" class="bg-brand text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition shadow-md">
+                    立即下載
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (首屏 - 已移除預覽圖並居中) -->
+    <header class="bg-brand text-white pt-32 pb-20 lg:pt-48 lg:pb-32 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight mb-8">
+                香港的士司機<br>
+                <span class="text-yellow-400">搵食必備神器</span>
+            </h1>
+            
+            <!-- 30字特色歸納 -->
+            <p class="text-xl lg:text-2xl text-blue-100 mb-12 leading-relaxed">
+                專為香港司機打造，集GPS自動記帳、實時路面資訊及智能預約管理於一身，助你輕鬆管理行程，收入一目了然。
+            </p>
+
+            <!-- 彩色下載按鈕 (首屏) -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <!-- App Store 彩色版 (黑色背景經典款) -->
+                <a href="https://apps.apple.com/hk/app/%E7%9A%84%E5%A3%AB%E4%BD%AC-uncle-taxi/id1565750835" target="_blank" rel="noopener noreferrer" class="flex items-center bg-black text-white px-7 py-3 rounded-xl hover:scale-105 transition shadow-xl border border-gray-700 w-full sm:w-auto justify-center">
+                    <svg class="w-8 h-8 mr-3" viewBox="0 0 384 512" fill="currentColor">
+                        <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 21.8-88.5 21.8-11.4 0-51.1-20.8-83.6-20.8-42.3 0-82.7 24.3-104.2 62.4-44.4 78.1-11.6 193.8 31.2 256.3 20.8 30.1 45.5 63.5 77.9 62.3 31.1-1.2 43.1-20.3 80.7-20.3 37.6 0 48.7 20.3 81.3 19.7 33.3-.6 54.4-30 75.1-60.4 24-35 33.9-68.8 34.1-70.5-.9-.4-65.4-25.1-65.7-100.3zM289.1 80c19.8-24.1 33.3-57.4 29.7-91.1-28.9 1.2-63.8 19.3-84.5 43.6-18.6 21.6-34.8 55.6-30.5 88.3 32.1 2.5 65.5-16.7 85.3-40.8z"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="text-[10px] uppercase leading-none">Download on the</div>
+                        <div class="text-xl font-bold leading-tight">App Store</div>
+                    </div>
+                </a>
+                <!-- Google Play 彩色版 -->
+                <a href="https://play.google.com/store/apps/details?id=com.uncletaxi.driver" target="_blank" rel="noopener noreferrer" class="flex items-center bg-black text-white px-7 py-3 rounded-xl hover:scale-105 transition shadow-xl border border-gray-700 w-full sm:w-auto justify-center">
+                    <svg class="w-8 h-8 mr-3" viewBox="0 0 512 512">
+                        <path d="M325.3 234.3L104.6 14l280.8 161.2-60.1 59.1z" fill="#ea4335"/>
+                        <path d="M26 33c-2.2 4.6-3.5 10.1-3.5 16.3v412.5c0 6.2 1.2 11.6 3.5 16.3l226.2-222.1L26 33z" fill="#fbbc04"/>
+                        <path d="M325.3 277.7l-60.1-59.1L41 438.5c1.1.5 2.2.8 3.4.8 4.7 0 9.2-1.2 13.2-3.5l267.7-158.1z" fill="#34a853"/>
+                        <path d="M486.1 232.5l-80.7-47.7-79.1 77.7 79.1 77.7 80.7-47.7c15.4-9.1 25.9-25.3 25.9-44.1s-10.5-35-25.9-44.1z" fill="#4285f4"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="text-[10px] uppercase leading-none">GET IT ON</div>
+                        <div class="text-xl font-bold leading-tight">Google Play</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 背景裝飾 -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-blue-400 rounded-full blur-3xl"></div>
+        </div>
+    </header>
+
+
+    <!-- 核心功能區 (手機在左，1-7功能統一格式在右) -->
+    <section class="py-20 bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-start gap-12 lg:gap-20">
+                
+                <!-- 左面：手機模組 (Sticky 效果讓它在滾動時留在畫面) -->
+                <div class="w-full lg:w-1/2 lg:sticky lg:top-24 flex justify-center lg:justify-end">
+                    <div class="relative w-72 phone-aspect bg-black rounded-[2.5rem] overflow-hidden shadow-2xl border-[8px] border-gray-900">
+                        <!-- 聽筒裝飾 -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 bg-gray-900 rounded-b-2xl z-10"></div>
+                        
+                        <video class="w-full h-full object-cover" playsinline autoplay muted loop>
+                            <source src="https://uncletaxihk-bueket.s3.ap-east-1.amazonaws.com/app%2Fbase%2Fappdisplay_c65e0a2dd51a4108840d798a53909393.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
+                <!-- 右面：統一格式的文字版塊 -->
+                <div class="w-full lg:w-1/2 text-left">
+                    <div class="mb-12">
+                        <span class="text-brand font-bold tracking-widest uppercase text-sm">智能軟件</span>
+                        <h2 class="text-3xl font-bold mt-2 mb-4 leading-tight text-gray-900">行程收入，自動記錄<br>路面情報，一目了然</h2>
+                    </div>
+
+
+                    <div class="space-y-10">
+                        <!-- Item 1: 合併 GPS 與 計費 -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform">1</div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-2 text-gray-900">智能記帳與計費</h3>
+                                <p class="text-gray-600 leading-relaxed">自動記錄上落客地點並彈出計算機，準確計算全程車費，司機無須額外花時間手動輸入。</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 2: 合併 報告 與 分享 -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform">2</div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-2 text-gray-900">數據報告與成就分享</h3>
+                                <p class="text-gray-600 leading-relaxed">統計每日工時、時薪及總收入，全方位分析工作表現，並可輕鬆複製及分享每日成就。</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform">3</div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-2 text-gray-900">新手入行攻略</h3>
+                                <p class="text-gray-600 leading-relaxed">內含多個的士資訊，向新手的士司機分享寶貴心得。</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform">4</div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-2 text-gray-900">熱門活動詳情</h3>
+                                <p class="text-gray-600 leading-relaxed">即時查看博覽館、啟德、郵輪碼頭等多個熱門活動資訊。</p>
+                            </div>
+                        </div>
+
+                        <!-- Item 5 -->
+                        <div class="flex gap-6 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform">5</div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-2 text-gray-900">司機專用地圖</h3>
+                                <p class="text-gray-600 leading-relaxed">地圖標示公廁、的士站、氣站、充電站及洗車屋等資源。</p>
+                            </div>
+                        </div>
+
+
+
+
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 頁尾下載區 (圖片三位置) -->
+    <footer id="download-section" class="bg-slate-900 text-white py-24">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">立即下載「的士佬」</h2>
+            <p class="text-gray-400 mb-12 text-xl">加入全港最聰明的的士司機行列，讓工作更輕鬆，收入更清晰。</p>
+            
+            <!-- 彩色下載按鈕 (頁尾) -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <!-- App Store 彩色版 -->
+                 <a href="https://apps.apple.com/hk/app/%E7%9A%84%E5%A3%AB%E4%BD%AC-uncle-taxi/id1565750835" target="_blank" rel="noopener noreferrer" class="flex items-center bg-black text-white px-7 py-3 rounded-xl hover:scale-105 transition shadow-xl border border-gray-700 w-full sm:w-auto justify-center">
+                    <svg class="w-9 h-9 mr-4" viewBox="0 0 384 512" fill="currentColor">
+                        <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 21.8-88.5 21.8-11.4 0-51.1-20.8-83.6-20.8-42.3 0-82.7 24.3-104.2 62.4-44.4 78.1-11.6 193.8 31.2 256.3 20.8 30.1 45.5 63.5 77.9 62.3 31.1-1.2 43.1-20.3 80.7-20.3 37.6 0 48.7 20.3 81.3 19.7 33.3-.6 54.4-30 75.1-60.4 24-35 33.9-68.8 34.1-70.5-.9-.4-65.4-25.1-65.7-100.3zM289.1 80c19.8-24.1 33.3-57.4 29.7-91.1-28.9 1.2-63.8 19.3-84.5 43.6-18.6 21.6-34.8 55.6-30.5 88.3 32.1 2.5 65.5-16.7 85.3-40.8z"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="text-xs uppercase leading-none mb-1">Download on the</div>
+                        <div class="text-2xl font-bold leading-none">App Store</div>
+                    </div>
+                </a>
+                <!-- Google Play 彩色版 -->
+                <a href="https://play.google.com/store/apps/details?id=com.uncletaxi.driver" target="_blank" rel="noopener noreferrer" class="flex items-center bg-black text-white px-7 py-3 rounded-xl hover:scale-105 transition shadow-xl border border-gray-700 w-full sm:w-auto justify-center">
+                    <svg class="w-9 h-9 mr-4" viewBox="0 0 512 512">
+                        <path d="M325.3 234.3L104.6 14l280.8 161.2-60.1 59.1z" fill="#ea4335"/>
+                        <path d="M26 33c-2.2 4.6-3.5 10.1-3.5 16.3v412.5c0 6.2 1.2 11.6 3.5 16.3l226.2-222.1L26 33z" fill="#fbbc04"/>
+                        <path d="M325.3 277.7l-60.1-59.1L41 438.5c1.1.5 2.2.8 3.4.8 4.7 0 9.2-1.2 13.2-3.5l267.7-158.1z" fill="#34a853"/>
+                        <path d="M486.1 232.5l-80.7-47.7-79.1 77.7 79.1 77.7 80.7-47.7c15.4-9.1 25.9-25.3 25.9-44.1s-10.5-35-25.9-44.1z" fill="#4285f4"/>
+                    </svg>
+                    <div class="text-left">
+                        <div class="text-xs uppercase leading-none mb-1">GET IT ON</div>
+                        <div class="text-2xl font-bold leading-none">Google Play</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="mt-20 pt-8 border-t border-gray-800 text-sm text-gray-500">
+                <p>&copy; 2026 的士佬 版權所有。</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
